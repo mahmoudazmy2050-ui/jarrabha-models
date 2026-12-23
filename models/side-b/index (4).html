@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side B — سولار دريفت</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#f6dd9c; --ink:#141210; --coral:#f0503a; --cream:#f6e2b8; --plum:#4b2350;
+  --line:rgba(20,18,16,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--yellow);color:var(--ink)}
+body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;height:100svh}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px clamp(18px,3.6vw,44px)}
+.logo{font-weight:700;font-size:27px;letter-spacing:-.03em}
+nav{display:flex;gap:26px;font-size:14px}
+.tools{display:flex;align-items:center;gap:14px}
+.icon{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.6}
+.bag{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;display:flex;gap:8px;align-items:center}
+.bag b{background:var(--ink);color:var(--yellow);border-radius:50%;width:17px;height:17px;display:grid;place-items:center;font-size:10.5px}
+@media(max-width:900px){nav{display:none}}
+
+main{position:relative;height:calc(100svh - 84px);display:grid;grid-template-columns:1fr 1fr;align-items:center;
+  padding:0 clamp(18px,3.6vw,44px);gap:20px}
+.copy{max-width:560px}
+.eyebrow{font-size:11px;letter-spacing:.18em;color:#5c5343;text-transform:uppercase}
+h1{font-size:clamp(46px,6.4vw,96px);line-height:.94;letter-spacing:-.035em;font-weight:700;margin-top:16px}
+.by{font-size:16px;margin-top:22px}
+.btns{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.btn{border-radius:999px;padding:12px 20px;font-family:inherit;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:9px}
+.btn--dark{background:var(--ink);color:var(--yellow);border:1px solid var(--ink)}
+.btn--out{background:transparent;border:1px solid var(--ink);color:var(--ink)}
+.btn svg{width:11px;height:11px;fill:currentColor}
+.more{display:inline-flex;gap:7px;align-items:center;margin-top:22px;font-size:13px;border-bottom:1px solid transparent}
+.more:hover{border-color:var(--ink)}
+
+/* sleeve + record */
+.art{position:relative;height:min(74svh,620px);display:grid;place-items:center}
+.disc{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;right:-4%;top:50%;transform:translateY(-50%) translateX(0);
+  background:radial-gradient(circle,#0b0909 0 12%,#161212 12.5% 40%,#0d0a0a 40.5% 100%);
+  box-shadow:0 26px 50px rgba(20,18,16,.28), inset 0 0 40px rgba(0,0,0,.9);display:grid;place-items:center;z-index:1}
+.disc::before{content:"";position:absolute;inset:4%;border-radius:50%;
+  background:repeating-radial-gradient(circle,rgba(255,255,255,.055) 0 1px,transparent 1px 5px)}
+.disc .label{width:33%;aspect-ratio:1;border-radius:50%;background:var(--coral);display:grid;place-items:center;text-align:center;
+  font-size:10px;line-height:1.3;color:#2a120c;font-weight:600;letter-spacing:.06em;padding:8%}
+.disc.spin{animation:spin 3.4s linear infinite}
+@keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+
+.sleeve{position:relative;width:76%;aspect-ratio:1;z-index:2;transform:rotate(-7deg);
+  box-shadow:0 26px 46px rgba(20,18,16,.3);overflow:hidden;background:var(--coral);
+  transition:background .5s ease}
+.sleeve .sun{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;background:var(--cream);left:20%;top:18%}
+.sleeve .wave{position:absolute;left:0;right:0;top:42%;height:40%;width:100%;display:block}
+.sleeve .wave path{fill:var(--plum)}
+.sleeve .band{position:absolute;left:0;right:0;bottom:0;height:16%;background:var(--coral)}
+.sleeve .band span{position:absolute;left:6%;bottom:14%;font-weight:700;font-size:clamp(16px,2.2vw,34px);letter-spacing:.02em;color:#3a1a12;white-space:nowrap}
+.sleeve .top{position:absolute;left:6%;right:6%;top:6%;display:flex;justify-content:space-between;font-size:clamp(8px,.9vw,11px);letter-spacing:.14em;color:#3a1a12;font-weight:600}
+.sleeve .corner{position:absolute;width:34%;aspect-ratio:1;background:var(--coral);right:-2%;bottom:-2%;border-radius:6px}
+
+/* nav arrows */
+.pager{position:absolute;left:clamp(18px,3.6vw,44px);bottom:26px;display:flex;align-items:center;gap:12px;font-size:12px}
+.pager button{width:34px;height:34px;border-radius:50%;border:1px solid var(--ink);background:transparent;cursor:pointer;font-size:13px;display:grid;place-items:center}
+.pager .n{letter-spacing:.1em;color:#4a4235}
+@media(max-width:900px){
+  main{grid-template-columns:1fr;height:auto;padding-bottom:80px;gap:8px}
+  .art{height:44svh;order:-1}
+  .pager{position:static;justify-content:center;margin-top:6px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Side B</div>
+  <nav>
+    <a href="#">التيبل</a>
+    <a href="#">اسمع</a>
+    <a href="#">الأسطوانات</a>
+    <a href="#">ملاحظات</a>
+  </nav>
+  <div class="tools">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+    <div class="bag">السلة <b>0</b></div>
+  </div>
+</header>
+
+<main>
+  <div class="copy">
+    <div class="eyebrow" id="eyebrow">دَب بَحري / 98 نبضة</div>
+    <h1 id="title">سولار دريفت</h1>
+    <div class="by" id="artist">لميرا فيل</div>
+    <div class="btns">
+      <button class="btn btn--dark" id="preview"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg> اسمع</button>
+      <button class="btn btn--out">ضيف للسلة · <span id="price">32</span> $</button>
+    </div>
+    <a class="more" href="#">شوف الأسطوانة <span>↗</span></a>
+  </div>
+
+  <div class="art">
+    <div class="disc" id="disc"><div class="label" id="discLabel">Side B<br>01</div></div>
+    <div class="sleeve" id="sleeve">
+      <div class="sun"></div>
+      <svg class="wave" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0,30 C10,14 22,8 34,14 C46,20 56,10 68,7 C80,4 90,12 100,18 L100,40 L0,40 Z"/></svg>
+      <div class="band"><span id="sleeveTitle">SOLAR DRIFT</span></div>
+      <div class="top"><span>MIRA VALE</span><span id="cat">SB-001</span></div>
+    </div>
+  </div>
+
+  <div class="pager">
+    <button id="prev">←</button>
+    <span class="n"><span id="idx">01</span> / 04</span>
+    <button id="next">→</button>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+const RECORDS = [
+  { t:'سولار دريفت', art:'MIRA VALE', en:'SOLAR DRIFT', cat:'SB-001', bpm:'دَب بَحري / 98 نبضة', price:32,
+    coral:'#f0503a', cream:'#f6e2b8', plum:'#4b2350' },
+  { t:'سوفت ستاتيك', art:'MIRA VALE', en:'SOFT STATIC', cat:'SB-002', bpm:'إلكتروني / 112 نبضة', price:30,
+    coral:'#ef5a9a', cream:'#ffd9e6', plum:'#5a2350' },
+  { t:'أفتر دارك', art:'MIRA VALE', en:'AFTER DARK', cat:'SB-003', bpm:'دَب ليلي / 90 نبضة', price:30,
+    coral:'#f0a05a', cream:'#ffe7c9', plum:'#3a2340' },
+  { t:'بلو آور', art:'MIRA VALE', en:'BLUE HOUR', cat:'SB-004', bpm:'أمبرينت / 105 نبضة', price:34,
+    coral:'#4f6bd8', cream:'#dbe3ff', plum:'#1e2450' }
+];
+let i = 0, playing = false;
+
+const root = document.documentElement;
+const sleeve = document.getElementById('sleeve');
+const disc = document.getElementById('disc');
+
+function paint(){
+  const r = RECORDS[i];
+  root.style.setProperty('--coral', r.coral);
+  root.style.setProperty('--cream', r.cream);
+  root.style.setProperty('--plum', r.plum);
+  document.getElementById('title').textContent = r.t;
+  document.getElementById('eyebrow').textContent = r.bpm;
+  document.getElementById('sleeveTitle').textContent = r.en;
+  document.getElementById('cat').textContent = r.cat;
+  document.getElementById('price').textContent = r.price;
+  document.getElementById('discLabel').innerHTML = 'Side B<br>' + String(i+1).padStart(2,'0');
+  document.getElementById('idx').textContent = String(i+1).padStart(2,'0');
+}
+function go(dir){
+  i = (i + dir + RECORDS.length) % RECORDS.length;
+  paint();
+  /* the record slides out of the sleeve and spins, as in the reel */
+  gsap.fromTo(disc, { x:-120, rotation:-40 }, { x:0, rotation:0, duration:.9, ease:'power3.out' });
+  gsap.fromTo(sleeve, { rotation:-11, y:10 }, { rotation:-7, y:0, duration:.8, ease:'power3.out' });
+  if(playing){ disc.classList.remove('spin'); void disc.offsetWidth; disc.classList.add('spin'); }
+}
+document.getElementById('next').onclick = ()=>go(1);
+document.getElementById('prev').onclick = ()=>go(-1);
+
+document.getElementById('preview').onclick = function(){
+  playing = !playing;
+  disc.classList.toggle('spin', playing);
+  this.innerHTML = playing
+    ? '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg> وقّف'
+    : '<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg> اسمع';
+  gsap.fromTo(disc, { x:-60 }, { x:0, duration:.7, ease:'power2.out' });
+};
+
+paint();
+gsap.from('.copy > *', { y:22, opacity:0, duration:.9, stagger:.09, ease:'power3.out' });
+gsap.from('.sleeve', { y:30, opacity:0, rotation:-14, duration:1.1, ease:'power3.out', delay:.15 });
+gsap.from(disc, { x:-140, opacity:0, duration:1.1, ease:'power3.out', delay:.3 });
+</script>
+</body>
+</html>
