@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drizzle — هات المطر!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1945d1;--navy:#0b1b3f;--yellow:#ffe14d;--paper:#fbfbf7}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--blue);color:#fff}
+body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased;height:100svh}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* announcement */
+.bar{background:var(--navy);height:32px;display:flex;align-items:center;overflow:hidden;position:relative;z-index:20}
+.bar-track{display:flex;white-space:nowrap;animation:slide 30s linear infinite}
+.bar-track span{font-size:11px;letter-spacing:.02em;color:#e9ecf6;padding:0 40px;display:inline-flex;align-items:center;gap:8px}
+.bar-track span::after{content:"";width:5px;height:5px;background:var(--yellow);border-radius:50%;display:inline-block}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+/* nav */
+header{position:relative;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:20px clamp(18px,3.6vw,40px)}
+.logo{font-weight:700;font-size:27px;letter-spacing:-.02em}
+nav{display:flex;gap:24px;font-size:14px}
+nav a{opacity:.95}
+.tools{display:flex;align-items:center;gap:14px}
+.icon{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.6}
+.bag{background:#fff;color:var(--navy);border-radius:999px;padding:7px 14px;font-size:13px;display:flex;gap:8px;align-items:center;font-weight:500}
+.bag b{background:var(--navy);color:#fff;border-radius:50%;width:18px;height:18px;display:grid;place-items:center;font-size:10.5px}
+@media(max-width:900px){nav{display:none}}
+
+/* hero */
+.hero{position:relative;height:calc(100svh - 32px - 88px);overflow:hidden}
+.rain{position:absolute;inset:0;pointer-events:none;z-index:1;
+  background-image:repeating-linear-gradient(100deg,rgba(255,255,255,.55) 0 1px,transparent 1px 90px);
+  background-size:200px 200px;animation:fall 1.6s linear infinite;opacity:.5}
+@keyframes fall{from{background-position:0 0}to{background-position:-40px 200px}}
+
+.copy{position:absolute;right:clamp(20px,4vw,52px);top:9%;z-index:5;max-width:52%}
+.club{font-size:12.5px;display:inline-flex;align-items:center;gap:7px;color:#eaf0ff}
+.club svg{width:12px;height:12px;stroke:#eaf0ff;fill:none;stroke-width:2}
+h1{font-size:clamp(56px,7.4vw,104px);line-height:.92;letter-spacing:-.03em;font-weight:700;margin-top:16px}
+h1 em{font-style:normal;color:var(--yellow);display:block}
+.shop{display:inline-flex;align-items:center;gap:10px;margin-top:34px;background:var(--yellow);color:#12193a;
+  font-weight:600;font-size:14.5px;padding:14px 24px;border-radius:999px;border:0;cursor:pointer}
+.shop svg{width:13px;height:13px;stroke:#12193a;fill:none;stroke-width:2.2}
+
+/* rail */
+.railzone{position:absolute;left:0;top:0;bottom:0;width:62%;z-index:3;cursor:grab;touch-action:pan-y}
+.railzone:active{cursor:grabbing}
+.hangs{position:absolute;left:-12%;right:-30%;top:-14%;bottom:-14%;transform:rotate(19deg);transform-origin:50% 50%}
+.rail{position:absolute;left:0;right:0;top:34%;height:9px;border-radius:6px;
+  background:linear-gradient(180deg,#eef1fa,#a9b3d4 55%,#6b7699);box-shadow:0 14px 26px rgba(0,0,0,.28)}
+.rail::after{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent)}
+.hang{position:absolute;width:clamp(150px,17vw,250px);transform-origin:50% 0%;will-change:transform;top:calc(34% + 4px)}
+.hang img{width:100%;filter:drop-shadow(0 24px 30px rgba(4,12,50,.35))}
+.hang--1{left:56%}
+.hang--2{left:34%}
+.hang--3{left:12%}
+.umbrella{position:absolute;width:clamp(110px,12vw,180px);left:46%;top:calc(34% + 10px);z-index:4;transform-origin:50% 0%;will-change:transform}
+.umbrella img{width:100%;filter:drop-shadow(0 20px 26px rgba(4,12,50,.35))}
+
+/* footer bits */
+.rainon{position:absolute;left:clamp(18px,3vw,40px);bottom:20px;font-size:12.5px;display:flex;align-items:center;gap:8px;z-index:6}
+.rainon i{width:8px;height:8px;border-radius:50%;background:var(--yellow);display:block}
+.explore{position:absolute;right:clamp(18px,3vw,40px);bottom:18px;display:flex;align-items:center;gap:12px;font-size:12.5px;z-index:6}
+.explore .arw{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-size:14px;cursor:pointer;border:0}
+@media(max-width:900px){
+  .copy{max-width:64%;top:6%}
+  h1{font-size:clamp(44px,11vw,72px)}
+  .railzone{width:100%;opacity:.9}
+  .hang{width:34vw}
+}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="bar-track" id="bar"></div></div>
+
+<header>
+  <div class="logo">Drizzle</div>
+  <nav>
+    <a href="#">معاطف المطر</a>
+    <a href="#">الألوان</a>
+    <a href="#">دليل المقاس</a>
+    <a href="#">حكايات</a>
+  </nav>
+  <div class="tools">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+    <div class="bag">السلة <b>0</b></div>
+  </div>
+</header>
+
+<main class="hero">
+  <div class="rain"></div>
+
+  <div class="copy">
+    <div class="club"><svg viewBox="0 0 24 24"><path d="M12 20V6M6 12l6-6 6 6"/></svg> نادي المطر</div>
+    <h1>هات<br>المطر<em>بقى!</em></h1>
+    <button class="shop">اشتري معاطف المطر <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></button>
+  </div>
+
+  <div class="railzone" id="railzone">
+    <div class="hangs" id="hangs">
+      <div class="rail"></div>
+      <div class="hang hang--1"><img src="../../assets/dz-stripe-b.png" alt="معطف مطر مشجر"></div>
+      <div class="hang hang--2"><img src="../../assets/dz-red-b.png" alt="معطف مطر أحمر"></div>
+      <div class="hang hang--3"><img src="../../assets/dz-lilac-b.png" alt="معطف مطر ليلكي"></div>
+      <div class="umbrella" id="umb"><img src="../../assets/dz-umbrella-b.png" alt="شمسية صفراء"></div>
+    </div>
+  </div>
+
+  <div class="rainon">المطر شغّال <i></i></div>
+  <div class="explore">
+    <button class="arw" id="prev">←</button>
+    <span>اسحب عشان تستكشف</span>
+    <button class="arw" id="next">→</button>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Draggable.min.js"></script>
+<script>
+gsap.registerPlugin(Draggable);
+
+const items = ['خياطات مسدودة على كل معطف','30 يوم تغيّر رأيك','شحن مجاني فوق 100 $'];
+document.getElementById('bar').innerHTML = [...items,...items,...items,...items].map(t=>`<span>${t}</span>`).join('');
+
+const zone = document.getElementById('railzone');
+const hangs = gsap.utils.toArray('.hang');
+const umb = document.getElementById('umb');
+
+/* garments swing with the drag, like cloth on a rail */
+Draggable.create(zone, {
+  type:'x',
+  trigger: zone,
+  bounds:{ minX:-160, maxX:160 },
+  inertia:true,
+  onDrag(){
+    const v = this.x / 160;
+    hangs.forEach((h,i)=>{
+      gsap.to(h, { rotation: v * (16 + i*4), x: v * (26 + i*10), y: Math.abs(v)*(8+i*3),
+        duration:.8, delay:i*.03, ease:'elastic.out(1,.45)', overwrite:'auto' });
+    });
+    gsap.to(umb, { rotation: v*22, x: v*34, duration:.9, ease:'elastic.out(1,.4)', overwrite:'auto' });
+  },
+  onRelease(){
+    hangs.forEach((h,i)=>gsap.to(h,{rotation:0,x:0,y:0,duration:1.5,delay:i*.04,ease:'elastic.out(1,.35)',overwrite:'auto'}));
+    gsap.to(umb,{rotation:0,x:0,duration:1.5,ease:'elastic.out(1,.35)'});
+    gsap.to(this.target,{x:0,duration:1.2,ease:'elastic.out(1,.45)'});
+  }
+});
+
+/* arrows nudge the rail */
+function nudge(dir){ gsap.fromTo(zone,{x:0},{x:dir*90,duration:.5,ease:'power2.out',yoyo:true,repeat:1}); }
+document.getElementById('next').onclick = ()=>nudge(1);
+document.getElementById('prev').onclick = ()=>nudge(-1);
+
+/* entrance */
+gsap.from('.copy > *', { y:26, opacity:0, duration:.9, stagger:.1, ease:'power3.out', delay:.2 });
+gsap.from('.hang', { y:-40, opacity:0, rotation:(i)=> (i%2? 6:-6), duration:1, stagger:.1, ease:'power3.out', delay:.5 });
+gsap.from('.umbrella', { y:-30, opacity:0, duration:1, delay:.85, ease:'power3.out' });
+</script>
+</body>
+</html>
