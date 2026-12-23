@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شتّي — معاطف مطر</title>
+<meta name="description" content="شتّي: معاطف مطر مصرية. اسحب الشمّاعة واختار لونك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;800&family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1b45e8; --blue-d:#0f2fbf; --yellow:#ffe14d; --white:#fbfbf7;
+  --ink:#0b1030;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--blue);color:var(--white);font-family:'Almarai',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.dsp{font-family:'Baloo Bhaijaan 2',cursive;font-weight:800;line-height:1}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:var(--yellow);color:var(--ink)}
+
+.nav{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;justify-content:space-between;
+  padding:16px clamp(16px,4vw,44px);font-size:14px}
+.nav::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,16,48,.35),transparent);z-index:-1}
+.logo{font-family:'Baloo Bhaijaan 2';font-weight:800;font-size:26px;letter-spacing:-.01em}
+.logo span{color:var(--yellow)}
+.nav ul{display:flex;gap:24px;list-style:none;font-size:13.5px;opacity:.92}
+.nav .right{display:flex;align-items:center;gap:14px}
+.pill{border:1.5px solid rgba(255,255,255,.55);border-radius:999px;padding:9px 18px;font-size:13px;transition:.3s}
+.pill:hover{background:var(--white);color:var(--blue)}
+@media(max-width:800px){.nav ul{display:none}}
+
+/* ================= HERO / RAIL ================= */
+.hero{position:relative;min-height:100svh;padding-top:96px;overflow:hidden;
+  display:flex;flex-direction:column;
+  background:
+    radial-gradient(90% 60% at 50% 110%, #2a56ff 0%, transparent 60%),
+    linear-gradient(180deg,#1b45e8 0%, #1b45e8 55%, #1536cf 100%)}
+.hero-rain{position:absolute;inset:0;pointer-events:none;opacity:.35}
+.hero-copy{position:relative;z-index:3;width:min(1180px,92vw);margin:0 auto}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.06em;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:7px 14px;border-radius:999px}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--yellow);display:block}
+h1{font-size:clamp(52px,10.5vw,138px);letter-spacing:-.03em;margin-top:18px}
+h1 em{font-style:normal;color:var(--yellow);display:block}
+.hero-sub{margin-top:18px;max-width:44ch;font-size:clamp(14px,1.5vw,17px);line-height:1.95;color:rgba(255,255,255,.86)}
+.cta{display:inline-flex;align-items:center;gap:12px;margin-top:26px;background:var(--yellow);color:var(--ink);
+  font-family:'Baloo Bhaijaan 2';font-weight:800;font-size:16px;padding:14px 26px;border-radius:999px;border:0;cursor:pointer;
+  box-shadow:0 16px 34px rgba(0,0,0,.25);transition:transform .3s}
+.cta:hover{transform:translateY(-3px)}
+.cta i{font-style:normal}
+
+/* the rail */
+.railzone{position:relative;height:min(58svh,560px);margin-top:-10px;z-index:2;flex:1 0 auto}
+.railbar{position:absolute;top:34px;left:-6%;right:-6%;height:10px;border-radius:6px;
+  background:linear-gradient(180deg,#e9eefc,#9aa9d6 60%,#5b6a99);
+  box-shadow:0 10px 26px rgba(0,0,0,.35);transform:rotate(-6deg);transform-origin:50% 50%}
+.railbar::after{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent)}
+.hangs{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;gap:clamp(6px,2.2vw,30px);
+  padding-top:26px;cursor:grab;touch-action:pan-y}
+.hangs:active{cursor:grabbing}
+.hang{position:relative;width:clamp(120px,19vw,220px);transform-origin:50% 0%;will-change:transform}
+.hanger{height:26px;position:relative;display:grid;place-items:center}
+.hanger svg{width:26px;height:26px;stroke:#dbe3ff;stroke-width:2;fill:none}
+.hanger::before{content:"";position:absolute;top:-18px;left:50%;width:2px;height:18px;background:#cfd8f5;transform:translateX(-50%)}
+.hang .card{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 26px 40px rgba(5,12,50,.4);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s}
+.hang .card img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.hang:hover .card{transform:translateY(-6px) scale(1.02);box-shadow:0 34px 54px rgba(5,12,50,.5)}
+.hang:hover .card img{transform:scale(1.05)}
+.hang figcaption{margin-top:10px;text-align:center;font-size:12.5px;color:rgba(255,255,255,.9);opacity:0;transform:translateY(-6px);
+  transition:.35s}
+.hang:hover figcaption{opacity:1;transform:none}
+.hang .price{display:block;color:var(--yellow);font-family:'Baloo Bhaijaan 2';font-weight:600;font-size:13px}
+.draghint{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px;
+  font-size:12.5px;color:rgba(255,255,255,.8);z-index:4}
+.draghint .ring{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);display:grid;place-items:center;
+  font-size:11px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.12);opacity:1}}
+@media(max-width:760px){
+  .railzone{height:min(52svh,470px)}
+  .hang{width:38vw}
+  .hangs{gap:10px;overflow:hidden}
+}
+
+/* ================= SECTIONS ================= */
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.eyebrow{font-size:11.5px;letter-spacing:.2em;color:rgba(255,255,255,.7);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:30px;height:1px;background:var(--yellow)}
+h2{font-size:clamp(34px,6vw,78px);letter-spacing:-.02em}
+.lead{font-size:clamp(14.5px,1.4vw,17px);line-height:2;color:rgba(255,255,255,.82);max-width:54ch;margin-top:16px}
+
+/* tech band */
+.tech{background:var(--blue-d);padding:clamp(70px,11vh,130px) 0}
+.techgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,70px);align-items:center}
+.membrane{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;border:1px solid rgba(255,255,255,.18)}
+.membrane img{width:100%;height:100%;object-fit:cover;opacity:.55;filter:blur(1px) saturate(.4)}
+.membrane::after{content:"";position:absolute;inset:14%;border-radius:50%;border:1px dashed rgba(255,255,255,.35);
+  animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.membrane .tagline{position:absolute;inset:0;display:grid;place-items:center;font-family:'Baloo Bhaijaan 2';font-weight:800;
+  font-size:clamp(28px,4vw,54px);color:var(--yellow);text-align:center;line-height:1.1}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.num{border-top:1px solid rgba(255,255,255,.22);padding-top:14px}
+.num b{font-family:'Baloo Bhaijaan 2';font-weight:800;font-size:clamp(26px,3.4vw,42px);color:var(--yellow);display:block}
+.num span{font-size:12.5px;color:rgba(255,255,255,.7);line-height:1.7;display:block;margin-top:4px}
+@media(max-width:860px){.techgrid{grid-template-columns:1fr}.membrane{max-width:340px;margin:0 auto}}
+
+/* shelf grid */
+.shelf{padding:clamp(70px,11vh,130px) 0}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.pcard{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;overflow:hidden;
+  transition:transform .4s cubic-bezier(.2,.8,.2,1),background .4s}
+.pcard:hover{transform:translateY(-8px);background:rgba(255,255,255,.12)}
+.pcard img{width:100%;aspect-ratio:3/3.6;object-fit:cover;background:#fff}
+.pcard .body{padding:16px 16px 18px}
+.pcard h4{font-size:18px;margin-bottom:4px}
+.pcard .swatchrow{display:flex;gap:6px;margin:10px 0}
+.pcard .swatchrow i{width:16px;height:16px;border-radius:50%;display:block;border:1px solid rgba(255,255,255,.4)}
+.pcard .p{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:rgba(255,255,255,.8)}
+.pcard .p b{font-family:'Baloo Bhaijaan 2';font-weight:600;font-size:16px;color:var(--yellow)}
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}}
+
+/* kids */
+.kids{background:var(--yellow);color:var(--ink);padding:clamp(70px,11vh,130px) 0;overflow:hidden}
+.kids .eyebrow{color:rgba(11,16,48,.6)}
+.kids .eyebrow::before{background:var(--ink)}
+.kids .lead{color:rgba(11,16,48,.75)}
+.kids-row{display:flex;gap:16px;margin-top:40px;flex-wrap:wrap}
+.kid{border-radius:16px;overflow:hidden;background:#fff;flex:1 1 180px;box-shadow:0 20px 34px rgba(11,16,48,.16)}
+.kid img{width:100%;aspect-ratio:3/3.4;object-fit:cover}
+.kid .cap{padding:12px 14px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.kid .cap b{font-family:'Baloo Bhaijaan 2';font-size:15px}
+
+/* reviews */
+.rev{padding:clamp(70px,11vh,120px) 0;background:var(--blue-d)}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.rc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:24px}
+.rc .st{color:var(--yellow);letter-spacing:3px;font-size:12px}
+.rc p{font-size:14.5px;line-height:2;margin:12px 0 16px;color:rgba(255,255,255,.9)}
+.rc .who{font-size:12px;color:rgba(255,255,255,.6)}
+@media(max-width:860px){.rgrid{grid-template-columns:1fr}}
+
+footer{background:var(--ink);padding:64px 0 30px;color:rgba(255,255,255,.8)}
+.fbig{font-family:'Baloo Bhaijaan 2';font-weight:800;font-size:clamp(46px,10vw,120px);line-height:.9;color:var(--white)}
+.fbig span{color:var(--yellow)}
+.frow{display:flex;justify-content:space-between;gap:34px;flex-wrap:wrap;align-items:flex-end}
+.fmeta{font-size:12.5px;line-height:2.1;text-align:left}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="logo">شتّي<span>.</span></div>
+  <ul>
+    <li><a href="#shelf">المعاطف</a></li>
+    <li><a href="#tech">الخامة</a></li>
+    <li><a href="#kids">أطفال</a></li>
+  </ul>
+  <div class="right">
+    <a class="pill" href="#shelf">السلة (0)</a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <canvas class="hero-rain" id="hero-rain"></canvas>
+  <div class="hero-copy">
+    <span class="kicker"><i></i>شتا ٢٠٢٦ — وصل حديثًا</span>
+    <h1>المطر<em>مش مشكلة</em></h1>
+    <p class="hero-sub">أربع معاطف، كل واحد بلونه ومزاجه. اسحب الشمّاعة يمين وشمال وبدّل بينهم، ولما تختار دوس على المعطف.</p>
+    <button class="cta" id="cta-shelf">شوف المعاطف <i>↙</i></button>
+  </div>
+
+  <div class="railzone" id="railzone">
+    <div class="railbar"></div>
+    <div class="hangs" id="hangs">
+      <figure class="hang" data-name="ليمون" data-price="3,200">
+        <div class="hanger"><svg viewBox="0 0 24 24"><path d="M12 4a2 2 0 1 1 2 2c-1 .3-2 1-2 2v1M3 20l9-8 9 8z"/></svg></div>
+        <div class="card"><img src="../../assets/dz-yellow.jpg" alt="معطف ليمون أصفر"></div>
+        <figcaption>ليمون <span class="price">3,200 ج.م</span></figcaption>
+      </figure>
+      <figure class="hang" data-name="بحري" data-price="3,400">
+        <div class="hanger"><svg viewBox="0 0 24 24"><path d="M12 4a2 2 0 1 1 2 2c-1 .3-2 1-2 2v1M3 20l9-8 9 8z"/></svg></div>
+        <div class="card"><img src="../../assets/dz-stripe.jpg" alt="معطف بحري مشجر"></div>
+        <figcaption>بحري <span class="price">3,400 ج.م</span></figcaption>
+      </figure>
+      <figure class="hang" data-name="طوبي" data-price="3,200">
+        <div class="hanger"><svg viewBox="0 0 24 24"><path d="M12 4a2 2 0 1 1 2 2c-1 .3-2 1-2 2v1M3 20l9-8 9 8z"/></svg></div>
+        <div class="card"><img src="../../assets/dz-red.jpg" alt="معطف طوبي أحمر"></div>
+        <figcaption>طوبي <span class="price">3,200 ج.م</span></figcaption>
+      </figure>
+      <figure class="hang" data-name="ليل" data-price="3,400">
+        <div class="hanger"><svg viewBox="0 0 24 24"><path d="M12 4a2 2 0 1 1 2 2c-1 .3-2 1-2 2v1M3 20l9-8 9 8z"/></svg></div>
+        <div class="card"><img src="../../assets/dz-lilac.jpg" alt="معطف ليل ليلكي"></div>
+        <figcaption>ليل <span class="price">3,400 ج.م</span></figcaption>
+      </figure>
+    </div>
+    <div class="draghint"><span class="ring">اسحب</span><span>حرّك الشمّاعة — المعاطف بتتمايل معاك</span></div>
+  </div>
+</section>
+
+<!-- ================= TECH ================= -->
+<section class="tech" id="tech">
+  <div class="wrap techgrid">
+    <div>
+      <div class="eyebrow">الخامة</div>
+      <h2>ممبرين<br>بينفّس</h2>
+      <p class="lead">المعطف من برّه نايلون مقاوم، ومن جوّه ممبرين بيمنع المطر ويسمح للعرق يخرج. الخياطات ملفوفة بشريط لاصق، والسحّاب بغطا عشان ما يشربش.</p>
+      <div class="nums">
+        <div class="num"><b>10K</b><span>عمود مية بالمللي</span></div>
+        <div class="num"><b>5</b><span>ألوان، كل لون بمقاساته</span></div>
+        <div class="num"><b>280</b><span>جرام — خفيف للصيف</span></div>
+      </div>
+    </div>
+    <div class="membrane">
+      <img src="../../assets/rift-detail.jpg" alt="نسيج مقاوم للمطر">
+      <div class="tagline">ممبرين<br>بينفّس</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SHELF ================= -->
+<section class="shelf" id="shelf">
+  <div class="wrap">
+    <div class="eyebrow">المعاطف</div>
+    <h2>أربعة، وكل واحد مزاج</h2>
+    <p class="lead">كل معطف بيجي بطولين: قصير للدنيا، وطويل للشغل. المقاسات من S لـ XL.</p>
+    <div class="cards">
+      <article class="pcard">
+        <img src="../../assets/dz-yellow.jpg" alt="معطف ليمون">
+        <div class="body">
+          <h4>ليمون</h4>
+          <div class="swatchrow"><i style="background:#ffe14d"></i><i style="background:#f6f4ea"></i></div>
+          <div class="p"><span>معطف مطر — قصير</span><b>3,200 ج.م</b></div>
+        </div>
+      </article>
+      <article class="pcard">
+        <img src="../../assets/dz-stripe.jpg" alt="معطف بحري">
+        <div class="body">
+          <h4>بحري</h4>
+          <div class="swatchrow"><i style="background:#1b2a5e"></i><i style="background:#f6f4ea"></i></div>
+          <div class="p"><span>معطف مطر — طويل</span><b>3,400 ج.م</b></div>
+        </div>
+      </article>
+      <article class="pcard">
+        <img src="../../assets/dz-red.jpg" alt="معطف طوبي">
+        <div class="body">
+          <h4>طوبي</h4>
+          <div class="swatchrow"><i style="background:#a51f24"></i><i style="background:#5a1013"></i></div>
+          <div class="p"><span>معطف مطر — قصير</span><b>3,200 ج.م</b></div>
+        </div>
+      </article>
+      <article class="pcard">
+        <img src="../../assets/dz-lilac.jpg" alt="معطف ليل">
+        <div class="body">
+          <h4>ليل</h4>
+          <div class="swatchrow"><i style="background:#c3b2e0"></i><i style="background:#efeaf7"></i></div>
+          <div class="p"><span>معطف مطر — طويل</span><b>3,400 ج.م</b></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KIDS ================= -->
+<section class="kids" id="kids">
+  <div class="wrap">
+    <div class="eyebrow">أطفال</div>
+    <h2>للصغيرين كمان</h2>
+    <p class="lead">نفس الخامة، بمقاسات من ٢ لـ ١٢ سنة، وألوان تفرح. المعطف بيتطبق في شنطة المدرسة.</p>
+    <div class="kids-row">
+      <div class="kid"><img src="../../assets/dz-yellow.jpg" alt="معطف أطفال أصفر"><div class="cap"><b>ليمون صغير</b><span>1,450 ج.م</span></div></div>
+      <div class="kid"><img src="../../assets/dz-red.jpg" alt="معطف أطفال أحمر"><div class="cap"><b>طوبي صغير</b><span>1,450 ج.م</span></div></div>
+      <div class="kid"><img src="../../assets/dz-lilac.jpg" alt="معطف أطفال ليلكي"><div class="cap"><b>ليل صغير</b><span>1,550 ج.م</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section class="rev">
+  <div class="wrap">
+    <div class="eyebrow">الناس</div>
+    <h2>بيقولوا إيه</h2>
+    <div class="rgrid">
+      <div class="rc"><div class="st">★★★★★</div><p>«اللون الأصفر بيلمّ نظرات. وخفيف جدًا مقارنة باللي كنت لابسه قبل كده.»</p><div class="who">سارة م. — الجيزة</div></div>
+      <div class="rc"><div class="st">★★★★★</div><p>«اشتريت لولادي اتنين، ولعبوا في المطر نص ساعة ورجعوا ناشفين.»</p><div class="who">محمود ط. — الإسكندرية</div></div>
+      <div class="rc"><div class="st">★★★★☆</div><p>«المقاس مضبوط. نفسي بس يبقى فيه جيب داخلي أكبر شوية.»</p><div class="who">نور هـ. — المنصورة</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div class="fbig">شتّي<span>.</span></div>
+    <div class="fmeta">
+      شتّي — معاطف مطر<br>
+      ميامي، الإسكندرية<br>
+      الدعم ١٠ص – ٧م<br>
+      <a href="#" style="color:var(--yellow)">الرجوع لفوق ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Draggable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger, Draggable);
+const lenis = new Lenis({lerp:.09, smoothWheel:true});
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add(t=>lenis.raf(t*1000));
+gsap.ticker.lagSmoothing(0);
+
+/* ---------- swing the rail ---------- */
+const hangs = gsap.utils.toArray('.hang');
+const zone  = document.getElementById('hangs');
+
+Draggable.create(zone, {
+  type:'x',
+  trigger: zone,
+  bounds:{ minX:-90, maxX:90 },
+  inertia:true,
+  onDrag(){
+    const v = this.x / 90;              // -1 .. 1
+    hangs.forEach((h,i)=>{
+      const delay = i*0.035;
+      gsap.to(h, {
+        rotation: v * (14 + i*3.2) + (i%2?1:-1)*v*4,
+        y: +(h.dataset.dy||0) + Math.abs(v) * (6 + i*1.5),
+        duration:.9, delay,
+        ease:'elastic.out(1,.45)',
+        overwrite:'auto'
+      });
+    });
+    gsap.to('.railbar',{ rotation:-6 + v*3, duration:.6, ease:'power2.out', overwrite:'auto' });
+  },
+  onRelease(){
+    hangs.forEach((h,i)=>{
+      gsap.to(h, { rotation:0, y:+(h.dataset.dy||0), duration:1.4, delay:i*.04, ease:'elastic.out(1,.35)', overwrite:'auto' });
+    });
+    gsap.to('.railbar',{ rotation:-6, duration:1.2, ease:'elastic.out(1,.4)' });
+    gsap.to(this.target,{ x:0, duration:1.1, ease:'elastic.out(1,.45)' });
+  }
+});
+
+/* hook every hanger onto the slanted rail */
+function alignRail(){
+  const zone = document.querySelector('.railzone');
+  const cx = zone.getBoundingClientRect().left + zone.offsetWidth/2;
+  const rad = -6 * Math.PI/180;
+  document.querySelectorAll('.hang').forEach(h=>{
+    const r = h.getBoundingClientRect();
+    const dx = (r.left + r.width/2) - cx;
+    h.dataset.dy = Math.round(-dx * Math.tan(rad));
+    gsap.set(h, { y: +h.dataset.dy });
+  });
+}
+alignRail();
+window.addEventListener('resize', ()=>{ setTimeout(alignRail, 120); });
+window.addEventListener('load', alignRail);
+
+/* hover/tap: highlight a coat */
+hangs.forEach(h=>{
+  h.addEventListener('click', ()=>{
+    hangs.forEach(o=>gsap.to(o,{scale: o===h?1.06:.96, duration:.5, ease:'power3.out'}));
+  });
+});
+
+/* entrance */
+gsap.from('.hero-copy > *', { y:36, opacity:0, duration:1, stagger:.1, ease:'power3.out', delay:.15 });
+gsap.from(hangs, { y:-70, opacity:0, rotation:(i)=> (i%2? 8:-8), duration:1.2, stagger:.09, ease:'power3.out', delay:.5 });
+
+/* ---------- rain canvas ---------- */
+(function(){
+  const cv=document.getElementById('hero-rain'), ctx=cv.getContext('2d');
+  let w,h,drops,raf;
+  function size(){ w=cv.width=cv.offsetWidth*devicePixelRatio; h=cv.height=cv.offsetHeight*devicePixelRatio; }
+  function init(){ size(); drops=Array.from({length:Math.min(180,Math.round(w/11))},()=>({x:Math.random()*w,y:Math.random()*h,l:10+Math.random()*30,s:5+Math.random()*8})); }
+  function loop(){
+    ctx.clearRect(0,0,w,h); ctx.strokeStyle='rgba(255,255,255,.5)'; ctx.lineWidth=devicePixelRatio;
+    drops.forEach(d=>{ ctx.beginPath(); ctx.moveTo(d.x,d.y); ctx.lineTo(d.x-4*devicePixelRatio,d.y+d.l*devicePixelRatio); ctx.stroke();
+      d.y+=d.s*devicePixelRatio*2; d.x-=.6*devicePixelRatio;
+      if(d.y>h){d.y=-20;d.x=Math.random()*w;} });
+    raf=requestAnimationFrame(loop);
+  }
+  init(); window.addEventListener('resize',init); loop();
+})();
+
+/* ---------- scroll ---------- */
+gsap.utils.toArray('h2').forEach(t=>{
+  gsap.from(t,{y:40,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:t,start:'top 85%'}});
+});
+gsap.utils.toArray('.pcard').forEach((c,i)=>{
+  gsap.from(c,{y:60,opacity:0,duration:.9,delay:i*.07,ease:'power3.out',scrollTrigger:{trigger:'.cards',start:'top 84%'}});
+});
+gsap.utils.toArray('.kid').forEach((c,i)=>{
+  gsap.from(c,{y:50,opacity:0,duration:.85,delay:i*.08,ease:'power3.out',scrollTrigger:{trigger:'.kids-row',start:'top 86%'}});
+});
+gsap.utils.toArray('.rc').forEach((c,i)=>{
+  gsap.from(c,{y:40,opacity:0,duration:.8,delay:i*.08,ease:'power3.out',scrollTrigger:{trigger:'.rgrid',start:'top 87%'}});
+});
+gsap.to('.membrane',{rotate:8,ease:'none',scrollTrigger:{trigger:'.tech',start:'top bottom',end:'bottom top',scrub:true}});
+
+document.getElementById('cta-shelf').addEventListener('click',()=>{
+  lenis.scrollTo('#shelf',{duration:1.4});
+});
+</script>
+</body>
+</html>

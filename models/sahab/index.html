@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سَحاب — هدوم للمطر الحقيقي</title>
+<meta name="description" content="سَحاب: جاكيتات مطر مصرية. افتح السحّاب وشوف المتجر.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d0d0f; --ink-2:#16161a; --paper:#efece5; --paper-2:#e4e0d6;
+  --orange:#ff4a1c; --muted:#8a877f; --line:rgba(13,13,15,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{
+  background:var(--ink); color:var(--paper);
+  font-family:'Almarai',system-ui,sans-serif; font-weight:400;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+h1,h2,h3,.display{font-family:'Cairo',sans-serif; font-weight:900; line-height:1.05; letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:var(--orange);color:#fff}
+
+/* grain */
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* nav */
+.nav{position:fixed;top:0;right:0;left:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:18px clamp(16px,4vw,44px);background:linear-gradient(180deg,rgba(13,13,15,.86),rgba(13,13,15,0));
+  backdrop-filter:blur(6px)}
+.brand{font-family:'Cairo';font-weight:900;font-size:22px;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+.brand i{width:8px;height:8px;background:var(--orange);border-radius:50%;display:block}
+.nav ul{display:flex;gap:26px;list-style:none;font-size:14px;color:#cfcabf}
+.nav ul a{position:relative;padding-bottom:3px}
+.nav ul a::after{content:"";position:absolute;right:0;bottom:0;height:1px;width:0;background:var(--orange);transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.nav ul a:hover::after{width:100%}
+.cart{font-size:13px;border:1px solid rgba(239,236,229,.28);border-radius:999px;padding:8px 16px;display:flex;gap:8px;align-items:center}
+.cart b{color:var(--orange)}
+@media(max-width:820px){.nav ul{display:none}}
+
+/* ============ UNZIP STAGE ============ */
+.stage{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 0%,#1a1a20 0%,#0d0d0f 62%)}
+.stage-inner{position:relative;display:grid;place-items:center;width:100%;padding:90px 16px 40px}
+.jacket{position:relative;width:min(520px,74vw);aspect-ratio:1086/1448;border-radius:16px;overflow:hidden;
+  box-shadow:0 50px 70px rgba(0,0,0,.55);will-change:transform}
+.half{position:absolute;inset:0;overflow:hidden;will-change:transform;transform-origin:50% 100%}
+.half img{width:100%;height:100%;object-fit:cover;object-position:center}
+.half--r{clip-path:inset(0 0 0 50%)}
+.half--l{clip-path:inset(0 50% 0 0)}
+.teeth{position:absolute;top:0;bottom:0;width:9px;
+  background:repeating-linear-gradient(to bottom,#c9c9c9 0 5px,#6d6d70 5px 7px,transparent 7px 12px);opacity:.9}
+.half--r .teeth{left:0}
+.half--l .teeth{right:0}
+.teeth::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)}
+
+.pull{position:absolute;top:6%;left:50%;transform:translateX(-50%);z-index:6;cursor:grab;touch-action:none;
+  display:grid;place-items:center;gap:6px;will-change:transform}
+.pull:active{cursor:grabbing}
+.pull .body{width:26px;height:58px;border-radius:8px;background:linear-gradient(180deg,#ff5c2e,#c22d06);
+  box-shadow:0 10px 24px rgba(255,74,28,.45),inset 0 1px 0 rgba(255,255,255,.5);position:relative}
+.pull .body::after{content:"";position:absolute;inset:6px 9px;border-radius:4px;border:1px solid rgba(0,0,0,.35)}
+.pull .tag{font-family:'Cairo';font-weight:700;font-size:11px;letter-spacing:.12em;color:#efece5;
+  background:rgba(13,13,15,.72);border:1px solid rgba(239,236,229,.25);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.pull .arrow{width:1px;height:26px;background:linear-gradient(180deg,rgba(239,236,229,.65),transparent)}
+
+.hint{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-size:13px;color:#a9a49a;z-index:5}
+.hint b{color:var(--orange)}
+
+/* reveal content behind the jacket */
+.reveal{position:absolute;inset:0;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;
+  padding:120px clamp(20px,6vw,90px) 80px;opacity:0;pointer-events:none;z-index:1}
+.reveal.on{pointer-events:auto}
+.rv-word{font-family:'Cairo';font-weight:900;font-size:clamp(72px,15vw,190px);line-height:.82;letter-spacing:-.03em;
+  color:transparent;-webkit-text-stroke:1px rgba(239,236,229,.55)}
+.rv-word span{display:block;color:var(--paper);-webkit-text-stroke:0}
+.rv-sub{margin-top:18px;font-size:15px;color:#a9a49a;max-width:34ch;line-height:1.9}
+.panel{background:var(--paper);color:var(--ink);border-radius:20px;padding:28px;max-width:430px;justify-self:end;
+  box-shadow:0 40px 80px rgba(0,0,0,.5)}
+.panel .kicker{font-size:11px;letter-spacing:.18em;color:#8a877f;font-weight:700}
+.panel h3{font-size:34px;margin:8px 0 4px}
+.price{font-family:'Cairo';font-weight:900;font-size:26px;margin:10px 0 14px}
+.price small{font-family:'Almarai';font-weight:400;font-size:13px;color:#8a877f}
+.panel p{font-size:14px;line-height:1.95;color:#4a4842;margin-bottom:18px}
+.sizes{display:flex;gap:8px;margin-bottom:18px}
+.sizes button{flex:1;padding:11px 0;border:1px solid var(--line);background:transparent;border-radius:10px;
+  font-family:'Almarai';font-size:14px;cursor:pointer;transition:.25s}
+.sizes button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sizes button:hover{border-color:var(--ink)}
+.buy{width:100%;border:0;border-radius:12px;background:var(--ink);color:var(--paper);padding:16px;font-family:'Cairo';
+  font-weight:700;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.buy i{width:26px;height:26px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-style:normal;font-size:13px}
+.panel .meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.panel .meta div{font-size:11px;color:#6d6a63;line-height:1.6}
+.panel .meta b{display:block;font-family:'Cairo';font-size:13px;color:var(--ink);margin-bottom:3px}
+@media(max-width:900px){
+  .reveal{grid-template-columns:1fr;padding:100px 20px 60px;align-content:center;gap:24px}
+  .panel{justify-self:stretch;max-width:none}
+  .rv-word{font-size:clamp(56px,17vw,110px)}
+}
+
+/* ============ generic sections ============ */
+section{position:relative}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.22em;color:var(--muted);
+  text-transform:uppercase;margin-bottom:18px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--orange)}
+.h2{font-size:clamp(34px,5.6vw,74px);line-height:1.02}
+.lead{font-size:clamp(15px,1.5vw,18px);line-height:2;color:#a9a49a;max-width:52ch}
+
+/* fabric */
+.fabric{padding:clamp(80px,12vh,150px) 0;background:var(--ink)}
+.fabric-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:center}
+.fabric-img{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3.1}
+.fabric-img img{width:100%;height:120%;object-fit:cover;will-change:transform}
+.fabric-img::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,13,15,.55),transparent 55%)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.stat{border-top:1px solid rgba(239,236,229,.18);padding-top:14px}
+.stat b{display:block;font-family:'Cairo';font-weight:900;font-size:clamp(24px,3vw,36px);color:var(--orange)}
+.stat span{font-size:12.5px;color:#8a877f;line-height:1.7;display:block;margin-top:4px}
+@media(max-width:860px){.fabric-grid{grid-template-columns:1fr}}
+
+/* rain test */
+.raintest{position:relative;min-height:92svh;display:grid;place-items:center;overflow:hidden;background:#050506}
+.raintest img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;filter:saturate(.9)}
+.raintest canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.raintest .inner{position:relative;z-index:2;text-align:center;padding:80px 20px;max-width:min(1000px,90vw);margin:0 auto}
+.raintest .inner .h2{font-size:clamp(28px,5vw,66px)}
+.raintest .inner p{color:#c9c4b9;margin-top:16px;font-size:16px;line-height:1.9}
+.big-num{font-family:'Cairo';font-weight:900;font-size:clamp(64px,13vw,170px);color:var(--orange);line-height:1;margin-top:26px}
+.big-num small{font-size:.22em;color:#c9c4b9;font-family:'Almarai';font-weight:400;display:block;margin-top:10px;letter-spacing:.02em}
+
+/* details */
+.details{padding:clamp(80px,12vh,150px) 0;background:var(--paper);color:var(--ink)}
+.details .eyebrow{color:#8a877f}
+.details .lead{color:#5c594f}
+.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:52px}
+.dcard{border:1px solid rgba(13,13,15,.12);border-radius:16px;padding:24px;background:#f7f5ef;
+  transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.dcard:hover{transform:translateY(-6px);box-shadow:0 24px 44px rgba(13,13,15,.1)}
+.dcard svg{width:34px;height:34px;stroke:var(--orange);fill:none;stroke-width:1.4;margin-bottom:16px}
+.dcard h4{font-family:'Cairo';font-size:18px;margin-bottom:8px}
+.dcard p{font-size:13.5px;line-height:1.9;color:#5c594f}
+@media(max-width:900px){.dgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.dgrid{grid-template-columns:1fr}}
+
+/* sizes table */
+.sizesec{padding:clamp(70px,10vh,120px) 0;background:var(--paper-2);color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin-top:34px;font-size:14px}
+th,td{padding:16px 12px;text-align:right;border-bottom:1px solid rgba(13,13,15,.14)}
+th{font-family:'Cairo';font-size:12px;letter-spacing:.1em;color:#6d6a63;font-weight:700}
+tbody tr:hover{background:rgba(13,13,15,.04)}
+td b{font-family:'Cairo'}
+
+/* reviews */
+.reviews{padding:clamp(80px,12vh,140px) 0;background:var(--ink)}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.rcard{border:1px solid rgba(239,236,229,.14);border-radius:18px;padding:26px;background:linear-gradient(180deg,rgba(255,255,255,.035),transparent)}
+.rcard .stars{color:var(--orange);letter-spacing:3px;font-size:13px}
+.rcard p{margin:14px 0 18px;font-size:14.5px;line-height:2;color:#d7d2c8}
+.rcard .who{font-size:12px;color:#8a877f}
+@media(max-width:860px){.rgrid{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--ink);border-top:1px solid rgba(239,236,229,.12);padding:70px 0 34px}
+.frow{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-end}
+.fbig{font-family:'Cairo';font-weight:900;font-size:clamp(40px,8vw,110px);line-height:.9;letter-spacing:-.02em}
+.fbig span{color:var(--orange)}
+.fmeta{font-size:13px;color:#8a877f;line-height:2.1;text-align:left}
+.reopen{margin-top:44px;display:inline-flex;align-items:center;gap:12px;border:1px solid rgba(239,236,229,.24);
+  border-radius:999px;padding:12px 20px;font-size:13.5px;cursor:pointer;background:transparent;color:var(--paper);font-family:'Almarai'}
+.reopen:hover{border-color:var(--orange);color:var(--orange)}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<header class="nav">
+  <div class="brand"><i></i>سَحاب</div>
+  <ul>
+    <li><a href="#stage">المتجر</a></li>
+    <li><a href="#fabric">الخامة</a></li>
+    <li><a href="#rain">اختبار المطر</a></li>
+    <li><a href="#sizes">المقاسات</a></li>
+  </ul>
+  <div class="cart">السلة <b>0</b></div>
+</header>
+
+<!-- ================= HERO : UNZIP ================= -->
+<section class="stage" id="stage">
+  <div class="stage-inner">
+    <div class="reveal" id="reveal">
+      <div>
+        <div class="rv-word"><span>سَحاب</span>للمطر</div>
+        <p class="rv-sub">جاكيتات مطر بتتعمل في الإسكندرية، لخريف وشتا بيبلّش من أول أسبوع. كل قطعة بتتختبر ست ساعات تحت مطر حقيقي قبل ما تخرج.</p>
+      </div>
+      <div class="panel">
+        <div class="kicker">جديد — شتا ٢٠٢٦</div>
+        <h3>جاكيت عاصفة ٢.٠</h3>
+        <div class="price">4,950 <small>ج.م — شامل الضريبة</small></div>
+        <p>تلات طبقات، عمود مية ٢٠ ألف مللي، خياطة مسدودة، وفتحات تهوية تحت الإبط. بيتهز في الشنطة ويرجع على وضعُه.</p>
+        <div class="sizes" id="sizes-pick">
+          <button aria-pressed="false">S</button>
+          <button aria-pressed="true">M</button>
+          <button aria-pressed="false">L</button>
+          <button aria-pressed="false">XL</button>
+        </div>
+        <button class="buy">ضيف للسلة <i>↗</i></button>
+        <div class="meta">
+          <div><b>توصيل</b>٢٤ ساعة جوه القاهرة والإسكندرية</div>
+          <div><b>استبدال</b>١٤ يوم من غير أسئلة</div>
+          <div><b>ضمان</b>سنتين على السحّاب</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="jacket" id="jacket">
+      <div class="half half--l"><img src="../../assets/rift-jacket.jpg" alt="جاكيت عاصفة أسود مقفول"><div class="teeth"></div></div>
+      <div class="half half--r"><img src="../../assets/rift-jacket.jpg" alt=""><div class="teeth"></div></div>
+    </div>
+
+    <div class="pull" id="pull">
+      <div class="tag">اسحب السحّاب</div>
+      <div class="body"></div>
+      <div class="arrow"></div>
+    </div>
+  </div>
+  <div class="hint">أو <b>دوس</b> على السحّاب لو مش بتسحب</div>
+</section>
+
+<!-- ================= FABRIC ================= -->
+<section class="fabric" id="fabric">
+  <div class="wrap fabric-grid">
+    <div class="fabric-img"><img src="../../assets/rift-detail.jpg" alt="تفاصيل الخامة والسحّاب"></div>
+    <div>
+      <div class="eyebrow">الخامة</div>
+      <h2 class="h2">قفلة<br>بلا نقطة مية</h2>
+      <p class="lead" style="margin-top:20px">الخامة تلات طبقات: وش نايلون مقاوم للقطع، ممبرين بيسمح للعرق يخرج وبيمنع المطر يدخل، وبطانة ناعمة من غير صوت «وشوشة» مع الحركة.</p>
+      <div class="stats">
+        <div class="stat"><b>20K</b><span>عمود مية بالمللي — أعلى من مطر يناير في إسكندرية بمرتين</span></div>
+        <div class="stat"><b>320</b><span>جرام وزن الجاكيت كله — يتطبق في الشنطة</span></div>
+        <div class="stat"><b>3</b><span>طبقات مخيطة مسدودة، مش ملزوقة</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RAIN TEST ================= -->
+<section class="raintest" id="rain">
+  <img src="../../assets/rift-rain.jpg" alt="اختبار المطر">
+  <canvas id="rain-canvas"></canvas>
+  <div class="inner">
+    <div class="eyebrow" style="color:#c9c4b9">اختبار المطر</div>
+    <h2 class="h2">ست ساعات تحت مطر<br>إسكندرية الحقيقي</h2>
+    <p>خرجنا بيه على الكورنيش في يوم مطر، وقفنا ست ساعات، وبعدين وزناه.</p>
+    <div class="big-num" id="rain-num">0<small>مللي مية دخلت الجاكيت</small></div>
+  </div>
+</section>
+
+<!-- ================= DETAILS ================= -->
+<section class="details">
+  <div class="wrap">
+    <div class="eyebrow">التفاصيل</div>
+    <h2 class="h2">حاجات صغيرة بتفرق</h2>
+    <p class="lead" style="margin-top:18px">كل حاجة في الجاكيت اتعملت لأننا اتبللنا قبل كده.</p>
+    <div class="dgrid">
+      <div class="dcard">
+        <svg viewBox="0 0 24 24"><path d="M12 3v18M7 6h10M7 6l-3 5 3 5M17 6l3 5-3 5"/></svg>
+        <h4>سحّاب مسدود</h4>
+        <p>سحّاب معدني بغطا داخلي، بيقفل لآخره ومش بيسيب فتحة في الرقبة.</p>
+      </div>
+      <div class="dcard">
+        <svg viewBox="0 0 24 24"><path d="M4 8h16M4 12h16M4 16h10"/></svg>
+        <h4>خياطة مسدودة</h4>
+        <p>كل الخياطات متلزقة وشريط لاصق من جوه، عشان المية متسلكش الخيط.</p>
+      </div>
+      <div class="dcard">
+        <svg viewBox="0 0 24 24"><path d="M6 4h12l-2 8H8zM8 12l-2 8h12l-2-8"/></svg>
+        <h4>تهوية تحت الإبط</h4>
+        <p>فتحتين بسحّاب تحت الإبط، تفتحهم في المشي وتقفلهم في المطر.</p>
+      </div>
+      <div class="dcard">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+        <h4>جيب داخلي</h4>
+        <p>جيب مقفول للموبايل، مبطن، ومش بيتمرجح وانت ماشي.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SIZES ================= -->
+<section class="sizesec" id="sizes">
+  <div class="wrap">
+    <div class="eyebrow">المقاسات</div>
+    <h2 class="h2">اختار مقاسك من غير تخمين</h2>
+    <p class="lead" style="color:#5c594f;margin-top:16px">الجاكيت واسع شوية عشان يلبس فوق بلوفر. لو بين مقاسين، خد الأصغر.</p>
+    <table>
+      <thead><tr><th>المقاس</th><th>الصدر (سم)</th><th>الطول (سم)</th><th>طول الكم (سم)</th><th>الوزن المناسب</th></tr></thead>
+      <tbody>
+        <tr><td><b>S</b></td><td>104</td><td>68</td><td>62</td><td>55 – 65 كجم</td></tr>
+        <tr><td><b>M</b></td><td>110</td><td>70</td><td>64</td><td>65 – 78 كجم</td></tr>
+        <tr><td><b>L</b></td><td>116</td><td>72</td><td>66</td><td>78 – 90 كجم</td></tr>
+        <tr><td><b>XL</b></td><td>122</td><td>74</td><td>68</td><td>90 – 105 كجم</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section class="reviews">
+  <div class="wrap">
+    <div class="eyebrow">الناس</div>
+    <h2 class="h2">لبسوه في المطر</h2>
+    <div class="rgrid">
+      <div class="rcard">
+        <div class="stars">★★★★★</div>
+        <p>«مشيت بيه ساعة في مطر الساحل ومفيش نقطة دخلت. الكم بيتقفل على الإيد بشكل محترم.»</p>
+        <div class="who">كريم ع. — الإسكندرية</div>
+      </div>
+      <div class="rcard">
+        <div class="stars">★★★★★</div>
+        <p>«اللي عجبني إنه خفيف. بشيله مطبق في الشنطة ومش حاسس بيه.»</p>
+        <div class="who">منة ح. — القاهرة</div>
+      </div>
+      <div class="rcard">
+        <div class="stars">★★★★☆</div>
+        <p>«اللون أحلى من الصور. المقاس واسع شوية، خدت S وأنا عادة L.»</p>
+        <div class="who">أحمد ر. — المنصورة</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="frow">
+      <div>
+        <div class="fbig">سَحاب<span>.</span></div>
+        <button class="reopen" id="reopen">اقفل الجاكيت وارجع اسحبه تاني ↺</button>
+      </div>
+      <div class="fmeta">
+        سَحاب — هدوم للمطر الحقيقي<br>
+        شارع سعد زغلول، الإسكندرية<br>
+        الدعم: ١٠ص – ٨م، السبت للخميس<br>
+        <a href="#stage" style="color:var(--orange)">الرجوع للمتجر ↑</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Draggable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger, Draggable);
+
+/* ---------- smooth scroll ---------- */
+const lenis = new Lenis({ lerp:.09, smoothWheel:true, wheelMultiplier:1 });
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add(t => lenis.raf(t*1000));
+gsap.ticker.lagSmoothing(0);
+
+/* ---------- the unzip ---------- */
+const stage   = document.getElementById('stage');
+const jacket  = document.getElementById('jacket');
+const pull    = document.getElementById('pull');
+const halfL   = jacket.querySelector('.half--l');
+const halfR   = jacket.querySelector('.half--r');
+const reveal  = document.getElementById('reveal');
+const teeth   = jacket.querySelectorAll('.teeth');
+let opened = false;
+
+const state = { p:0 };
+
+function render(){
+  const p = state.p;
+  gsap.set(halfL, { x: -p*26, rotation: -p*9, y: p*6, transformOrigin:'50% 100%' });
+  gsap.set(halfR, { x:  p*26, rotation:  p*9, y: p*6, transformOrigin:'50% 100%' });
+  gsap.set(teeth, { opacity: 1 - p*0.85 });
+  gsap.set(pull, { y: p * (jacket.offsetHeight*0.62) });
+  gsap.set(reveal, { opacity: Math.max(0,(p-0.18)/0.82), scale: 1.06 - p*0.06 });
+  gsap.set(jacket, { scale: 1 - p*0.06 });
+}
+
+function openStore(){
+  if(opened) return; opened = true;
+  const tl = gsap.timeline({ defaults:{ ease:'power3.inOut' }});
+  tl.to([halfL], { x:-520, rotation:-32, y:90, opacity:0, duration:1.15 }, 0)
+    .to([halfR], { x: 520, rotation: 32, y:90, opacity:0, duration:1.15 }, 0)
+    .to(pull, { opacity:0, y:520, duration:.7 }, 0)
+    .to(reveal, { opacity:1, scale:1, duration:.9, ease:'power2.out',
+                  onStart(){ reveal.classList.add('on'); } }, .45)
+    .to('.hint', { opacity:0, duration:.4 }, 0);
+}
+
+const drag = Draggable.create(pull, {
+  type:'y',
+  bounds:{ minY:0, maxY: jacket.offsetHeight*0.62 },
+  onDrag(){ state.p = Math.min(1, Math.max(0, this.y/(jacket.offsetHeight*0.62))); render(); },
+  onDragEnd(){ if(state.p > .82){ gsap.to(state,{p:1,duration:.3,onUpdate:render}); openStore(); }
+               else if(state.p < .12){ gsap.to(state,{p:0,duration:.5,onUpdate:render}); } }
+})[0];
+
+pull.addEventListener('click', () => { if(!opened){ gsap.to(state,{p:1,duration:.8,onUpdate:render,onComplete:openStore}); } });
+document.getElementById('reopen').addEventListener('click', () => {
+  opened = false; reveal.classList.remove('on');
+  gsap.set([halfL,halfR],{opacity:1,x:0,y:0,rotation:0});
+  gsap.set(pull,{opacity:1,y:0}); gsap.set('.hint',{opacity:1});
+  state.p = 0; render(); drag.update(); lenis.scrollTo(0,{duration:1});
+});
+render();
+
+/* ---------- scroll motion ---------- */
+gsap.to('.fabric-img img', { yPercent:-14, ease:'none',
+  scrollTrigger:{ trigger:'.fabric-img', start:'top bottom', end:'bottom top', scrub:true }});
+
+gsap.from('.stat', { y:40, opacity:0, stagger:.12, duration:.9, ease:'power3.out',
+  scrollTrigger:{ trigger:'.stats', start:'top 82%' }});
+
+gsap.utils.toArray('.dcard').forEach((c,i)=>{
+  gsap.from(c, { y:60, opacity:0, duration:.9, delay:i*.06, ease:'power3.out',
+    scrollTrigger:{ trigger:'.dgrid', start:'top 82%' }});
+});
+
+gsap.utils.toArray('.rcard').forEach((c,i)=>{
+  gsap.from(c, { y:50, opacity:0, duration:.8, delay:i*.08, ease:'power3.out',
+    scrollTrigger:{ trigger:'.rgrid', start:'top 85%' }});
+});
+
+gsap.from('.h2', { y:34, opacity:0, duration:1, stagger:.1, ease:'power3.out',
+  scrollTrigger:{ trigger:'.fabric', start:'top 70%' }});
+
+/* rain counter */
+const rainNum = document.getElementById('rain-num');
+ScrollTrigger.create({ trigger:'#rain', start:'top 65%', once:true, onEnter(){
+  const o = {v:0};
+  gsap.to(o,{ v:0, duration:2.4, ease:'power2.out',
+    onUpdate(){ rainNum.innerHTML = Math.round(o.v) + '<small>مللي مية دخلت الجاكيت</small>'; }});
+}});
+
+/* rain canvas */
+(function(){
+  const cv = document.getElementById('rain-canvas');
+  const ctx = cv.getContext('2d');
+  let w,h,drops,raf,on=false;
+  function size(){ w=cv.width=cv.offsetWidth*devicePixelRatio; h=cv.height=cv.offsetHeight*devicePixelRatio; }
+  function init(){ size(); drops = Array.from({length: Math.min(220, Math.round(w/9))}, ()=>({
+    x:Math.random()*w, y:Math.random()*h, l:8+Math.random()*26, s:4+Math.random()*9 })); }
+  function loop(){
+    ctx.clearRect(0,0,w,h);
+    ctx.strokeStyle='rgba(220,235,255,.55)'; ctx.lineWidth=1*devicePixelRatio;
+    drops.forEach(d=>{ ctx.beginPath(); ctx.moveTo(d.x,d.y); ctx.lineTo(d.x-3*devicePixelRatio,d.y+d.l*devicePixelRatio); ctx.stroke();
+      d.y += d.s*devicePixelRatio*2.2; d.x -= .5*devicePixelRatio;
+      if(d.y>h){ d.y=-20; d.x=Math.random()*w; } });
+    raf = requestAnimationFrame(loop);
+  }
+  init(); window.addEventListener('resize', init);
+  ScrollTrigger.create({ trigger:'#rain', start:'top bottom', end:'bottom top',
+    onEnter(){ if(!on){ on=true; loop(); } },
+    onLeave(){ on=false; cancelAnimationFrame(raf); ctx.clearRect(0,0,w,h); },
+    onEnterBack(){ if(!on){ on=true; loop(); } },
+    onLeaveBack(){ on=false; cancelAnimationFrame(raf); ctx.clearRect(0,0,w,h); } });
+})();
+
+/* nav backdrop once scrolled */
+ScrollTrigger.create({ start: 'top -80', end: 99999,
+  onToggle(self){ document.querySelector('.nav').style.background = self.isActive
+    ? 'rgba(13,13,15,.92)' : 'linear-gradient(180deg,rgba(13,13,15,.86),rgba(13,13,15,0))'; } });
+
+/* size picker */
+document.querySelectorAll('#sizes-pick button').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('#sizes-pick button').forEach(x=>x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true');
+  });
+});
+document.querySelector('.buy').addEventListener('click', function(){
+  const b=document.querySelector('.cart b'); b.textContent = +b.textContent + 1;
+  gsap.fromTo(this,{scale:1},{scale:.97,duration:.12,yoyo:true,repeat:1});
+  gsap.fromTo('.cart',{scale:1},{scale:1.08,duration:.2,yoyo:true,repeat:1});
+});
+</script>
+</body>
+</html>
