@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIFT — إمبر شل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f4ee; --ink:#14120f; --orange:#f0502a; --orange-d:#e0431d;
+  --line:rgba(20,18,15,.14); --muted:#6b665e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:var(--ink)}
+body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:var(--orange);color:#fff}
+
+/* ---------- announcement ticker ---------- */
+.ticker{background:var(--orange);color:#fff;overflow:hidden;height:34px;display:flex;align-items:center}
+.ticker-track{display:flex;gap:0;white-space:nowrap;animation:slide 34s linear infinite}
+.ticker span{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;padding:0 46px;position:relative}
+.ticker span::after{content:"◆";position:absolute;left:0;top:0;font-size:7px;opacity:.7}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+/* ---------- header ---------- */
+header{display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding:22px clamp(18px,4vw,44px);background:var(--paper);border-bottom:1px solid var(--line)}
+.logo{font-weight:700;font-size:26px;letter-spacing:-.02em;font-style:italic}
+nav{display:flex;gap:26px;font-size:14.5px}
+nav a{padding-bottom:2px;border-bottom:1px solid transparent;transition:.25s}
+nav a:hover{border-color:var(--ink)}
+.tools{display:flex;align-items:center;gap:16px}
+.icon{width:19px;height:19px;stroke:var(--ink);fill:none;stroke-width:1.6}
+.bag{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;display:flex;gap:8px;align-items:center}
+.bag b{background:var(--ink);color:var(--paper);border-radius:50%;width:18px;height:18px;display:grid;place-items:center;font-size:11px;font-weight:600}
+@media(max-width:900px){nav{display:none}}
+
+/* ---------- product ---------- */
+.product{display:grid;grid-template-columns:1.05fr 1fr;min-height:calc(100svh - 100px)}
+@media(max-width:900px){.product{grid-template-columns:1fr}}
+
+/* image / zipper panel */
+.stage{position:relative;background:var(--orange);overflow:hidden;isolation:isolate;
+  min-height:calc(100svh - 100px)}
+.stage .back{position:absolute;inset:0;background:url("../../assets/rift-open.jpg") center/contain no-repeat;
+  transform:scale(1.12);z-index:1}
+.stage .halves{position:absolute;inset:0;z-index:2}
+.half{position:absolute;inset:0;overflow:hidden;will-change:transform;transform-origin:50% 100%}
+.half i{position:absolute;inset:0;display:block;background:url("../../assets/rift-open.jpg") center/contain no-repeat}
+.half--a{clip-path:inset(0 0 0 50%)}
+.half--b{clip-path:inset(0 50% 0 0)}
+.half--a i{transform:scale(1)}
+.teeth{position:absolute;top:0;bottom:0;width:11px;z-index:3;
+  background:repeating-linear-gradient(to bottom,#d9d5cd 0 4px,#4b4741 4px 7px,transparent 7px 11px)}
+.half--a .teeth{left:0}
+.half--b .teeth{right:0}
+.word{position:absolute;z-index:4;color:#fff;font-weight:700;font-size:clamp(22px,2.9vw,44px);letter-spacing:-.02em;
+  font-style:italic;pointer-events:none;text-shadow:0 4px 18px rgba(0,0,0,.35)}
+.word--a{left:9%;top:50%}
+.word--b{right:9%;top:50%}
+.ghost{position:absolute;z-index:0;top:0;left:0;right:0;text-align:center;font-weight:700;
+  font-size:clamp(60px,9vw,140px);letter-spacing:-.04em;color:rgba(255,255,255,.16);pointer-events:none}
+
+.pull{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);z-index:6;cursor:grab;touch-action:none;
+  display:grid;place-items:center;gap:8px}
+.pull:active{cursor:grabbing}
+.pull .body{width:24px;height:52px;border-radius:7px;background:linear-gradient(180deg,#ff6a45,var(--orange-d));
+  box-shadow:0 12px 22px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.5);position:relative}
+.pull .body::after{content:"";position:absolute;inset:7px 8px;border-radius:4px;border:1px solid rgba(0,0,0,.35)}
+.pull .lbl{font-size:11px;letter-spacing:.16em;color:#fff;background:rgba(20,18,15,.55);border-radius:999px;padding:5px 11px;white-space:nowrap}
+
+/* info */
+.info{padding:clamp(24px,3vw,44px) clamp(22px,4vw,64px);display:flex;flex-direction:column;justify-content:flex-start}
+.crumb{font-size:11px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-top:26px}
+h1{font-size:clamp(38px,4.6vw,64px);line-height:1.05;letter-spacing:-.03em;margin-top:10px;font-weight:700}
+.pricerow{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-top:22px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.price{font-size:clamp(24px,2.6vw,32px);font-weight:700;letter-spacing:-.02em}
+.tax{font-size:10.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.desc{font-size:15px;line-height:1.95;color:#3d3a34;margin-top:22px;max-width:46ch}
+.lbl{font-size:11px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-top:26px}
+.sizes{display:flex;gap:8px;margin-top:10px}
+.sizes button{min-width:52px;padding:11px 0;border:1px solid var(--line);background:transparent;border-radius:8px;
+  font-family:inherit;font-size:13.5px;cursor:pointer;transition:.2s}
+.sizes button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sizes button:hover{border-color:var(--ink)}
+.buyrow{display:flex;gap:10px;margin-top:26px;align-items:stretch}
+.qty{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:999px;padding:0 16px;font-size:14px}
+.qty button{border:0;background:none;font-size:17px;cursor:pointer;color:var(--muted);padding:12px 0}
+.qty span{min-width:14px;text-align:center}
+.add{flex:1;display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--ink);color:var(--paper);
+  border:0;border-radius:999px;padding:14px 12px 14px 20px;font-family:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.add i{width:30px;height:30px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-style:normal;font-size:16px}
+.buynow{margin-top:10px;width:100%;background:transparent;border:1px solid var(--line);border-radius:999px;padding:13px;
+  font-family:inherit;font-size:14.5px;cursor:pointer;transition:.2s}
+.buynow:hover{border-color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:26px}
+.fact{background:rgba(20,18,15,.045);border-radius:8px;padding:12px 14px}
+.fact b{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.fact span{font-size:12px;color:#4a463f;line-height:1.7}
+@media(max-width:900px){
+  .stage{min-height:62svh}
+  .facts{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="ticker">
+  <div class="ticker-track" id="tick"></div>
+</div>
+
+<header>
+  <div class="logo">RIFT</div>
+  <nav>
+    <a href="#">المعدات</a>
+    <a href="#">ملابس خارجية</a>
+    <a href="#">شنط</a>
+    <a href="#">ملاحظات ميدانية</a>
+  </nav>
+  <div class="tools">
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+    <div class="bag">السلة <b id="bagcount">0</b></div>
+  </div>
+</header>
+
+<main class="product">
+  <section class="stage" id="stage">
+    <div class="ghost">Ember</div>
+    <div class="back"></div>
+    <div class="halves">
+      <div class="half half--a"><i></i><div class="teeth"></div></div>
+      <div class="half half--b"><i></i><div class="teeth"></div></div>
+    </div>
+    <div class="word word--a">Ember</div>
+    <div class="word word--b">Shell</div>
+    <div class="pull" id="pull">
+      <div class="lbl">اسحب السحّاب</div>
+      <div class="body"></div>
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="crumb">RIFT / تسوّق كل حاجة</div>
+    <div class="eyebrow">ملابس خارجية · فِرْمِليون</div>
+    <h1>إمبر شل</h1>
+    <div class="pricerow">
+      <div class="price">245.00 $</div>
+      <div class="tax">الضريبة بتتحسب عند الدفع.</div>
+    </div>
+    <p class="desc">قبّة عالية وقَصّة واسعة تسيب مكان للطبقات. السحّاب بيمشي الطول كله، فتطلع الحرارة من غير ما تقلع الجاكيت.</p>
+
+    <div class="lbl">المقاس</div>
+    <div class="sizes" id="sizes">
+      <button aria-pressed="true">XS</button>
+      <button aria-pressed="false">S</button>
+      <button aria-pressed="false">M</button>
+      <button aria-pressed="false">L</button>
+      <button aria-pressed="false">XL</button>
+    </div>
+
+    <div class="buyrow">
+      <div class="qty"><button id="minus">−</button><span id="q">1</span><button id="plus">+</button></div>
+      <button class="add" id="add">ضيف للسلة <i>+</i></button>
+    </div>
+    <button class="buynow">اشتري دلوقتي</button>
+
+    <div class="facts">
+      <div class="fact"><b>الشحن</b><span>مجاني فوق 150 $، في 2–4 أيام</span></div>
+      <div class="fact"><b>الاستبدال</b><span>30 يوم، من غير ما يتلبس</span></div>
+      <div class="fact"><b>الإصلاح</b><span>السحّابات والخياطات، مدى الحياة</span></div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Draggable.min.js"></script>
+<script>
+gsap.registerPlugin(Draggable);
+
+/* ticker */
+const items = ['شحن مجاني فوق 150 $','سحّابات وخياطات بتتصلح مدى الحياة','30 يوم تغيّر رأيك'];
+const tick = document.getElementById('tick');
+tick.innerHTML = [...items,...items,...items,...items].map(t=>`<span>${t}</span>`).join('');
+
+/* zipper */
+const stage = document.getElementById('stage');
+const pull  = document.getElementById('pull');
+const halfA = document.querySelector('.half--a');
+const halfB = document.querySelector('.half--b');
+const st = { p:0 };
+const MAX = () => stage.offsetHeight * 0.62;
+
+function render(){
+  const p = st.p;
+  gsap.set(halfA, { x: -p*46, rotation:-p*7, transformOrigin:'50% 100%' });
+  gsap.set(halfB, { x:  p*46, rotation: p*7, transformOrigin:'50% 100%' });
+  gsap.set(pull, { y: -p * MAX() });
+  gsap.set('.word--a', { x: -p*70, opacity: 1 - p*.9 });
+  gsap.set('.word--b', { x:  p*70, opacity: 1 - p*.9 });
+}
+
+Draggable.create(pull, {
+  type:'y',
+  bounds:{ minY: -MAX(), maxY: 0 },
+  onDrag(){ st.p = Math.min(1, Math.max(0, -this.y / MAX())); render(); },
+  onDragEnd(){
+    if(st.p > .7) gsap.to(st,{p:1,duration:.5,ease:'power2.out',onUpdate:render});
+    else if(st.p < .3) gsap.to(st,{p:0,duration:.6,ease:'power2.out',onUpdate:render});
+  }
+});
+pull.addEventListener('click', ()=> gsap.to(st,{p: st.p>.5?0:1, duration:.9, ease:'power3.inOut', onUpdate:render}));
+
+/* open once on load, like the reel */
+gsap.to(st, { p:1, duration:1.1, delay:.5, ease:'power2.inOut', onUpdate:render,
+  onComplete(){ gsap.to(st,{p:0,duration:1.2,delay:.9,ease:'power2.inOut',onUpdate:render}); } });
+
+/* ui */
+document.querySelectorAll('#sizes button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#sizes button').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');
+}));
+let qty = 1;
+document.getElementById('plus').onclick  = ()=>{ qty++; document.getElementById('q').textContent = qty; };
+document.getElementById('minus').onclick = ()=>{ qty = Math.max(1,qty-1); document.getElementById('q').textContent = qty; };
+document.getElementById('add').onclick = function(){
+  const b = document.getElementById('bagcount'); b.textContent = +b.textContent + qty;
+  gsap.fromTo(this,{scale:1},{scale:.97,duration:.12,yoyo:true,repeat:1});
+};
+</script>
+</body>
+</html>
