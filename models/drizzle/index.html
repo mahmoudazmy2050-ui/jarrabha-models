@@ -76,6 +76,16 @@ h1 em{font-style:normal;color:var(--yellow);display:block}
   .railzone{width:100%;opacity:.9}
   .hang{width:34vw}
 }
+
+/* demo disclosure (added) */
+.demo-note{position:fixed;left:0;right:0;bottom:0;z-index:60;text-align:center;font-size:10.5px;
+  letter-spacing:.01em;padding:5px 10px 6px;pointer-events:none;font-weight:400}
+.demo-toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,14px);z-index:70;
+  background:#111;color:#fff;padding:11px 18px;border-radius:999px;font-size:13.5px;
+  box-shadow:0 10px 30px rgba(0,0,0,.28);opacity:0;pointer-events:none;
+  transition:opacity .18s ease,transform .18s ease;white-space:nowrap}
+.demo-toast.on{opacity:1;transform:translate(-50%,0)}
+.demo-note{background:rgba(11,27,63,.86);color:#cfd8f5}
 </style>
 </head>
 <body>
@@ -166,6 +176,20 @@ document.getElementById('prev').onclick = ()=>nudge(-1);
 gsap.from('.copy > *', { y:26, opacity:0, duration:.9, stagger:.1, ease:'power3.out', delay:.2 });
 gsap.from('.hang', { y:-40, opacity:0, rotation:(i)=> (i%2? 6:-6), duration:1, stagger:.1, ease:'power3.out', delay:.5 });
 gsap.from('.umbrella', { y:-30, opacity:0, duration:1, delay:.85, ease:'power3.out' });
+</script>
+
+<div class="demo-toast" id="demoToast" role="status" aria-live="polite">ده نموذج تصميم — مفيش شراء ولا دفع</div>
+<div class="demo-note">نموذج تصميم توضيحي — الأسعار والشحن والضمان افتراضية</div>
+<script>
+(function(){
+  var t=document.getElementById('demoToast'), timer=null;
+  function show(){ if(!t) return; t.classList.add('on'); clearTimeout(timer);
+    timer=setTimeout(function(){ t.classList.remove('on'); }, 2600); }
+  document.addEventListener('click', function(e){
+    var el = e.target.closest('.shop');
+    if(el) show();
+  }, true);
+})();
 </script>
 </body>
 </html>
