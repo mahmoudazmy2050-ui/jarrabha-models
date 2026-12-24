@@ -212,49 +212,55 @@ const pkB   = document.querySelector('.pk--b');
 const tapeL = document.getElementById('tapeL'), tapeR = document.getElementById('tapeR');
 const teethL= document.getElementById('teethL'),teethR= document.getElementById('teethR');
 const st = { p:0 };
-const OPEN_MAX = 30;
+const OPEN_MAX = 15;
 const STRIP    = 13;
 const Y_TOP    = 7;
 const Y_BOT    = 70;
-const MAX = () => stage.offsetHeight * 0.55;
+const MAX = () => stage.offsetHeight * 0.24;
 
 function gapAt(y, ys, p){
-  if(y >= ys) return 0;
-  /* straight vertical slit: the two front panels part by a constant width above the slider */
-  return OPEN_MAX * Math.min(1, p * 1.15);
+  const HEM = 86;                       /* the wedge stops at the jacket hem */
+  if(y <= ys || y >= HEM) return 0;
+  const k = (y - ys) / Math.max(HEM - ys, .001);
+  return OPEN_MAX * Math.min(1, p * 1.15) * k;
 }
 function edgeAt(side, y, ys, p){
   const cx = 50, g = gapAt(y, ys, p);
   return side < 0 ? cx - g : cx + g;
 }
 function poly(side, ys, p){
-  const cx = 50, pts = [], N = 16;
+  const pts = [], N = 28;
   pts.push([side < 0 ? 0 : 100, 0]);
   for(let i=0;i<=N;i++){
-    const y = ys * i / N;
+    const y = 100 * i / N;
     pts.push([edgeAt(side, y, ys, p), y]);
   }
-  pts.push([cx, 100], [side < 0 ? 0 : 100, 100]);
+  pts.push([side < 0 ? 0 : 100, 100]);
   return 'polygon(' + pts.map(q=>q[0].toFixed(2)+'% '+q[1].toFixed(2)+'%').join(',') + ')';
 }
 function edgePath(side, ys, p){
-  const out = [], N = 16;
+  const out = [], N = 28;
   for(let i=0;i<=N;i++){
-    const y = ys * i / N;
+    const y = 100 * i / N;
     out.push((i ? 'L' : 'M') + edgeAt(side, y, ys, p).toFixed(2) + ' ' + y.toFixed(2));
   }
   return out.join(' ');
 }
 function render(){
   const p = st.p;
-  const ys = Y_TOP + p * (Y_BOT - Y_TOP);
+  gsap.set(pull, { y: p * MAX() });
+  /* ys must be the slider's real position, in the same coordinate system as the clip */
+  const _sr = stage.getBoundingClientRect(), _pr = pull.getBoundingClientRect();
+  const ys = Math.min(96, Math.max(1, ((_pr.top + _pr.height * 0.62) - _sr.top) / _sr.height * 100));
   pkA.style.clipPath = poly(-1, ys, p);
   pkB.style.clipPath = poly( 1, ys, p);
   /* the zip itself is one vertical line at the centre, drawn down to the slider only */
-  const dL = 'M50 0 L50 ' + ys.toFixed(2), dR = 'M50 0 L50 ' + ys.toFixed(2);
+  const dL = edgePath(-1, ys, p), dR = edgePath(1, ys, p);
   tapeL.setAttribute('d', dL); tapeR.setAttribute('d', dR);
   teethL.setAttribute('d', dL); teethR.setAttribute('d', dR);
   document.getElementById('teethsvg').style.opacity = Math.min(1, p * 2.2).toFixed(3);
+  const backEl = document.querySelector('.stage .back');
+  if(backEl) backEl.style.opacity = Math.min(1, p * 2.5).toFixed(3);
   const rect = stage.getBoundingClientRect();
   const iw0 = Math.min(rect.width, rect.height * 0.8003);   /* rift-open.jpg at contain */
   const iw  = iw0 * 1.0000;                                  /* rift-wide.jpg, same jacket scale */
@@ -264,7 +270,6 @@ function render(){
   pkB.style.backgroundSize = iw.toFixed(1) + 'px auto';
   pkA.style.backgroundPosition = (x0 + d).toFixed(1) + 'px center';
   pkB.style.backgroundPosition = (x0 - d).toFixed(1) + 'px center';
-  gsap.set(pull, { y: p * MAX() });
   gsap.set('.word--a', { x: -p*26, opacity: .92 - p*.25 });
   gsap.set('.word--b', { x:  p*26, opacity: .92 - p*.25 });
 }
