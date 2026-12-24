@@ -51,7 +51,7 @@ nav a:hover{border-color:var(--ink)}
 /* closed front: two fabric panels that part behind the slider */
 .placket{position:absolute;inset:0;z-index:3;pointer-events:none}
 .pk{position:absolute;inset:0;will-change:clip-path,background-size,background-position;
-  background-image:url("../../assets/rift-wide.jpg");
+  background-image:url("../../assets/rift-closed.jpg");
   background-repeat:no-repeat;background-position:center;background-size:contain}
 .pk b{position:absolute;inset:0;display:block;pointer-events:none}
 .pk--a b{background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 16%)}
@@ -148,10 +148,10 @@ h1{font-size:clamp(38px,4.6vw,64px);line-height:1.05;letter-spacing:-.03em;margi
       <div class="pk pk--b"><b></b></div>
     </div>
     <svg class="teethsvg" id="teethsvg" preserveAspectRatio="none" viewBox="0 0 100 100">
-      <path id="tapeL" stroke="rgba(20,18,15,.5)" stroke-width="1.2"></path>
-      <path id="tapeR" stroke="rgba(20,18,15,.5)" stroke-width="1.2"></path>
-      <path id="teethL" stroke="#d3cdc3" stroke-width="0.9" stroke-dasharray="1.1 1.1"></path>
-      <path id="teethR" stroke="#d3cdc3" stroke-width="0.9" stroke-dasharray="1.1 1.1"></path>
+      <path id="tapeL" stroke="rgba(20,18,15,.55)" stroke-width="9" vector-effect="non-scaling-stroke"></path>
+      <path id="tapeR" stroke="rgba(20,18,15,.55)" stroke-width="9" vector-effect="non-scaling-stroke"></path>
+      <path id="teethL" stroke="#d3cdc3" stroke-width="3.2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"></path>
+      <path id="teethR" stroke="#d3cdc3" stroke-width="3.2" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"></path>
     </svg>
     <div class="word word--a">Ember</div>
     <div class="word word--b">Shell</div>
@@ -220,8 +220,8 @@ const MAX = () => stage.offsetHeight * 0.55;
 
 function gapAt(y, ys, p){
   if(y >= ys) return 0;
-  const k = Math.min(1, Math.max(0, (ys - y) / Math.max(ys, .001)));
-  return OPEN_MAX * Math.pow(Math.min(1, p * 1.15), .55) * Math.pow(k, .85);
+  /* straight vertical slit: the two front panels part by a constant width above the slider */
+  return OPEN_MAX * Math.min(1, p * 1.15);
 }
 function edgeAt(side, y, ys, p){
   const cx = 50, g = gapAt(y, ys, p);
@@ -250,15 +250,16 @@ function render(){
   const ys = Y_TOP + p * (Y_BOT - Y_TOP);
   pkA.style.clipPath = poly(-1, ys, p);
   pkB.style.clipPath = poly( 1, ys, p);
-  const dL = edgePath(-1, ys, p), dR = edgePath(1, ys, p);
+  /* the zip itself is one vertical line at the centre, drawn down to the slider only */
+  const dL = 'M50 0 L50 ' + ys.toFixed(2), dR = 'M50 0 L50 ' + ys.toFixed(2);
   tapeL.setAttribute('d', dL); tapeR.setAttribute('d', dR);
   teethL.setAttribute('d', dL); teethR.setAttribute('d', dR);
   document.getElementById('teethsvg').style.opacity = Math.min(1, p * 2.2).toFixed(3);
   const rect = stage.getBoundingClientRect();
   const iw0 = Math.min(rect.width, rect.height * 0.8003);   /* rift-open.jpg at contain */
-  const iw  = iw0 * 1.2371;                                  /* rift-wide.jpg, same jacket scale */
+  const iw  = iw0 * 1.0000;                                  /* rift-wide.jpg, same jacket scale */
   const x0  = (rect.width - iw) / 2;
-  const d   = 133 * (iw0 / 1122) * (1 - p);                  /* slide the panels to the centre */
+  const d   = 0 * (1 - p);                  /* slide the panels to the centre */
   pkA.style.backgroundSize = iw.toFixed(1) + 'px auto';
   pkB.style.backgroundSize = iw.toFixed(1) + 'px auto';
   pkA.style.backgroundPosition = (x0 + d).toFixed(1) + 'px center';
