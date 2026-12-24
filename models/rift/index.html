@@ -47,25 +47,25 @@ nav a:hover{border-color:var(--ink)}
 .stage{position:relative;background:var(--orange);overflow:hidden;isolation:isolate;
   min-height:calc(100svh - 100px)}
 .stage .back{position:absolute;inset:0;background:url("../../assets/rift-open.jpg") center/contain no-repeat;
-  transform:scale(1.12);z-index:1}
-.stage .halves{position:absolute;inset:0;z-index:2}
-.half{position:absolute;inset:0;overflow:hidden;will-change:transform;transform-origin:50% 100%}
-.half i{position:absolute;inset:0;display:block;background:url("../../assets/rift-open.jpg") center/contain no-repeat}
-.half--a{clip-path:inset(0 0 0 50%)}
-.half--b{clip-path:inset(0 50% 0 0)}
-.half--a i{transform:scale(1)}
-.teeth{position:absolute;top:0;bottom:0;width:11px;z-index:3;
-  background:repeating-linear-gradient(to bottom,#d9d5cd 0 4px,#4b4741 4px 7px,transparent 7px 11px)}
-.half--a .teeth{left:0}
-.half--b .teeth{right:0}
-.word{position:absolute;z-index:4;color:#fff;font-weight:700;font-size:clamp(22px,2.9vw,44px);letter-spacing:-.02em;
+  transform:scale(1.06);z-index:1}
+/* closed front: two fabric panels that part behind the slider */
+.placket{position:absolute;inset:0;z-index:3;pointer-events:none}
+.pk{position:absolute;inset:0;will-change:clip-path;transform:scale(1.06);
+  background-image:url("../../assets/rift-closed.jpg");
+  background-repeat:no-repeat;background-position:center;background-size:contain}
+.pk b{position:absolute;inset:0;display:block;pointer-events:none}
+.pk--a b{background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 16%)}
+.pk--b b{background:linear-gradient(270deg,rgba(0,0,0,.5),rgba(0,0,0,0) 16%)}
+.teethsvg{position:absolute;inset:0;z-index:4;pointer-events:none;width:100%;height:100%}
+.teethsvg path{fill:none;stroke-linecap:butt}
+.word{position:absolute;z-index:5;color:#fff;font-weight:700;font-size:clamp(22px,2.9vw,44px);letter-spacing:-.02em;
   font-style:italic;pointer-events:none;text-shadow:0 4px 18px rgba(0,0,0,.35)}
 .word--a{left:9%;top:50%}
 .word--b{right:9%;top:50%}
 .ghost{position:absolute;z-index:0;top:0;left:0;right:0;text-align:center;font-weight:700;
   font-size:clamp(60px,9vw,140px);letter-spacing:-.04em;color:rgba(255,255,255,.16);pointer-events:none}
 
-.pull{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);z-index:6;cursor:grab;touch-action:none;
+.pull{position:absolute;left:50%;top:5%;transform:translateX(-50%);z-index:6;cursor:grab;touch-action:none;
   display:grid;place-items:center;gap:8px}
 .pull:active{cursor:grabbing}
 .pull .body{width:24px;height:52px;border-radius:7px;background:linear-gradient(180deg,#ff6a45,var(--orange-d));
@@ -143,10 +143,16 @@ h1{font-size:clamp(38px,4.6vw,64px);line-height:1.05;letter-spacing:-.03em;margi
   <section class="stage" id="stage">
     <div class="ghost">Ember</div>
     <div class="back"></div>
-    <div class="halves">
-      <div class="half half--a"><i></i><div class="teeth"></div></div>
-      <div class="half half--b"><i></i><div class="teeth"></div></div>
+    <div class="placket" id="placket">
+      <div class="pk pk--a"><b></b></div>
+      <div class="pk pk--b"><b></b></div>
     </div>
+    <svg class="teethsvg" id="teethsvg" preserveAspectRatio="none" viewBox="0 0 100 100">
+      <path id="tapeL" stroke="rgba(20,18,15,.5)" stroke-width="1.2"></path>
+      <path id="tapeR" stroke="rgba(20,18,15,.5)" stroke-width="1.2"></path>
+      <path id="teethL" stroke="#d3cdc3" stroke-width="0.9" stroke-dasharray="1.1 1.1"></path>
+      <path id="teethR" stroke="#d3cdc3" stroke-width="0.9" stroke-dasharray="1.1 1.1"></path>
+    </svg>
     <div class="word word--a">Ember</div>
     <div class="word word--b">Shell</div>
     <div class="pull" id="pull">
@@ -198,37 +204,74 @@ const items = ['شحن مجاني فوق 150 $','سحّابات وخياطات �
 const tick = document.getElementById('tick');
 tick.innerHTML = [...items,...items,...items,...items].map(t=>`<span>${t}</span>`).join('');
 
-/* zipper */
+/* zipper: the slider travels down and the front parts behind it */
 const stage = document.getElementById('stage');
 const pull  = document.getElementById('pull');
-const halfA = document.querySelector('.half--a');
-const halfB = document.querySelector('.half--b');
+const pkA   = document.querySelector('.pk--a');
+const pkB   = document.querySelector('.pk--b');
+const tapeL = document.getElementById('tapeL'), tapeR = document.getElementById('tapeR');
+const teethL= document.getElementById('teethL'),teethR= document.getElementById('teethR');
 const st = { p:0 };
-const MAX = () => stage.offsetHeight * 0.62;
+const OPEN_MAX = 30;
+const STRIP    = 13;
+const Y_TOP    = 7;
+const Y_BOT    = 70;
+const MAX = () => stage.offsetHeight * 0.55;
 
+function gapAt(y, ys, p){
+  if(y >= ys) return 0;
+  const k = Math.min(1, Math.max(0, (ys - y) / Math.max(ys, .001)));
+  return OPEN_MAX * Math.pow(Math.min(1, p * 1.15), .55) * Math.pow(k, .85);
+}
+function edgeAt(side, y, ys, p){
+  const cx = 50, g = gapAt(y, ys, p);
+  return side < 0 ? Math.max(cx - STRIP, cx - g) : Math.min(cx + STRIP, cx + g);
+}
+function poly(side, ys, p){
+  const cx = 50, pts = [], N = 16;
+  pts.push([side < 0 ? 0 : 100, 0]);
+  for(let i=0;i<=N;i++){
+    const y = ys * i / N;
+    pts.push([edgeAt(side, y, ys, p), y]);
+  }
+  pts.push([cx, 100], [side < 0 ? 0 : 100, 100]);
+  return 'polygon(' + pts.map(q=>q[0].toFixed(2)+'% '+q[1].toFixed(2)+'%').join(',') + ')';
+}
+function edgePath(side, ys, p){
+  const out = [], N = 16;
+  for(let i=0;i<=N;i++){
+    const y = ys * i / N;
+    out.push((i ? 'L' : 'M') + edgeAt(side, y, ys, p).toFixed(2) + ' ' + y.toFixed(2));
+  }
+  return out.join(' ');
+}
 function render(){
   const p = st.p;
-  gsap.set(halfA, { x: -p*46, rotation:-p*7, transformOrigin:'50% 100%' });
-  gsap.set(halfB, { x:  p*46, rotation: p*7, transformOrigin:'50% 100%' });
-  gsap.set(pull, { y: -p * MAX() });
-  gsap.set('.word--a', { x: -p*70, opacity: 1 - p*.9 });
-  gsap.set('.word--b', { x:  p*70, opacity: 1 - p*.9 });
+  const ys = Y_TOP + p * (Y_BOT - Y_TOP);
+  pkA.style.clipPath = poly(-1, ys, p);
+  pkB.style.clipPath = poly( 1, ys, p);
+  const dL = edgePath(-1, ys, p), dR = edgePath(1, ys, p);
+  tapeL.setAttribute('d', dL); tapeR.setAttribute('d', dR);
+  teethL.setAttribute('d', dL); teethR.setAttribute('d', dR);
+  document.getElementById('teethsvg').style.opacity = (1 - Math.min(1, p * 1.25)).toFixed(3);
+  gsap.set(pull, { y: p * MAX() });
+  gsap.set('.word--a', { x: -p*26, opacity: .92 - p*.25 });
+  gsap.set('.word--b', { x:  p*26, opacity: .92 - p*.25 });
 }
+window.__st = st;
+window.__zset = function(v){ st.p = Math.min(1, Math.max(0, v)); render(); };
 
 Draggable.create(pull, {
   type:'y',
-  bounds:{ minY: -MAX(), maxY: 0 },
-  onDrag(){ st.p = Math.min(1, Math.max(0, -this.y / MAX())); render(); },
-  onDragEnd(){
-    if(st.p > .7) gsap.to(st,{p:1,duration:.5,ease:'power2.out',onUpdate:render});
-    else if(st.p < .3) gsap.to(st,{p:0,duration:.6,ease:'power2.out',onUpdate:render});
-  }
+  bounds:{ minY: 0, maxY: MAX() },
+  onDrag(){ st.p = Math.min(1, Math.max(0, this.y / MAX())); render(); },
+  onDragEnd(){ gsap.to(st, { p: st.p > .45 ? 1 : 0, duration:.65, ease:'power3.out', onUpdate:render }); }
 });
-pull.addEventListener('click', ()=> gsap.to(st,{p: st.p>.5?0:1, duration:.9, ease:'power3.inOut', onUpdate:render}));
+pull.addEventListener('click', ()=> gsap.to(st, { p: st.p>.5?0:1, duration:1.15, ease:'power2.inOut', onUpdate:render }));
 
 /* open once on load, like the reel */
-gsap.to(st, { p:1, duration:1.1, delay:.5, ease:'power2.inOut', onUpdate:render,
-  onComplete(){ gsap.to(st,{p:0,duration:1.2,delay:.9,ease:'power2.inOut',onUpdate:render}); } });
+gsap.to(st, { p:1, duration:1.35, delay:.55, ease:'power2.inOut', onUpdate:render,
+  onComplete(){ gsap.to(st, { p:0, duration:1.25, delay:1.1, ease:'power2.inOut', onUpdate:render }); } });
 
 /* ui */
 document.querySelectorAll('#sizes button').forEach(b=>b.addEventListener('click',()=>{
