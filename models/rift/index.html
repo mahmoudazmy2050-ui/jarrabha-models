@@ -51,7 +51,7 @@ nav a:hover{border-color:var(--ink)}
 /* closed front: two fabric panels that part behind the slider */
 .placket{position:absolute;inset:0;z-index:3;pointer-events:none}
 .pk{position:absolute;inset:0;will-change:clip-path,background-size,background-position;
-  background-image:url("../../assets/rift-closed.jpg");
+  background-image:url("../../assets/rift-closed.jpg?v=2");
   background-repeat:no-repeat;background-position:center;background-size:contain}
 .pk b{position:absolute;inset:0;display:block;pointer-events:none}
 .pk--a b{background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 16%)}
@@ -259,6 +259,9 @@ function render(){
   tapeL.setAttribute('d', dL); tapeR.setAttribute('d', dR);
   teethL.setAttribute('d', dL); teethR.setAttribute('d', dR);
   document.getElementById('teethsvg').style.opacity = Math.min(1, p * 2.2).toFixed(3);
+  /* the drawn zip tape belongs to the opening only: hidden while the jacket is shut */
+  const _to = Math.min(1, p * 2.2).toFixed(3);
+  tapeL.style.opacity = _to; tapeR.style.opacity = _to;
   const backEl = document.querySelector('.stage .back');
   if(backEl) backEl.style.opacity = Math.min(1, p * 2.5).toFixed(3);
   const rect = stage.getBoundingClientRect();
